@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kindling"
+version = "0.1.0"
+description = "Small utilities to get your Spark going — helpers and decorators for Spark Declarative Pipelines and Databricks."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Your Name" }]
+keywords = ["spark", "pyspark", "databricks", "declarative-pipelines", "sdp", "dlt"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries",
+]
+
+# pyspark is intentionally NOT a hard dependency: on Databricks and most
+# Spark clusters it is provided by the runtime, and pinning it locally can
+# conflict with the cluster version. Install the extra for local development.
+dependencies = []
+
+[project.optional-dependencies]
+spark = ["pyspark>=4.1.0"]
+dev = ["pyspark>=4.1.0", "pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/YOUR_USERNAME/kindling"
+Issues = "https://github.com/YOUR_USERNAME/kindling/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kindling"]
