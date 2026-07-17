@@ -22,7 +22,7 @@ classifiers = [
 # pyspark is intentionally NOT a hard dependency: on Databricks and most
 # Spark clusters it is provided by the runtime, and pinning it locally can
 # conflict with the cluster version. Install the extra for local development.
-dependencies = []
+dependencies = ["requests>=2.28"]
 
 [project.optional-dependencies]
 spark = ["pyspark>=4.1.0"]
